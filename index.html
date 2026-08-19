@@ -221,41 +221,126 @@ body{
   opacity:0.9;
 }
 
-/* COMPARISON */
+/* PLAN COMPARISON */
 .comparison{
-  padding:60px 20px;
+  max-width:1180px;
+  margin:88px auto;
+  padding:0 20px;
   text-align:center;
 }
 
-.table{
-  display:flex;
-  justify-content:center;
-  gap:16px;
-  flex-wrap:wrap;
+.comparison-heading{
+  max-width:760px;
+  margin:0 auto 42px;
+  text-align:center;
 }
 
-.col{
-  background:#141c2e;
+.comparison-heading h2{
+  margin-bottom:16px;
+}
+
+.comparison-heading p{
+  opacity:0.75;
+}
+
+.comparison-wrap{
+  overflow-x:auto;
+  border-radius:24px;
+  border:1px solid rgba(255,255,255,0.09);
+  box-shadow:0 24px 80px rgba(0,0,0,0.38);
+}
+
+.comparison-table{
+  width:100%;
+  min-width:760px;
+  border-collapse:collapse;
+  background:rgba(255,255,255,0.04);
+}
+
+.comparison-table th,
+.comparison-table td{
+  padding:17px 16px;
+  text-align:center;
+  border-bottom:1px solid rgba(255,255,255,0.07);
+}
+
+.comparison-table th:first-child,
+.comparison-table td:first-child{
+  text-align:left;
+  width:46%;
+}
+
+.comparison-table thead th{
+  background:rgba(255,255,255,0.06);
+  font-size:1rem;
+}
+
+.comparison-table thead th:nth-child(3){
+  color:#bfdbfe;
+}
+
+.comparison-table thead th:nth-child(4){
+  color:#fde68a;
+}
+
+.comparison-table tbody tr:hover{
+  background:rgba(255,255,255,0.035);
+}
+
+.comparison-table .yes{
+  color:#22c55e;
+  font-weight:900;
+}
+
+.comparison-table .no{
+  color:#ef4444;
+  font-weight:900;
+}
+
+.comparison-table .limit{
+  color:#f8fafc;
+  font-weight:900;
+}
+
+.plan-summary{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+  margin-top:28px;
+}
+
+.plan-card{
   padding:22px;
   border-radius:20px;
-  width:280px;
-  border:1px solid rgba(255,255,255,0.06);
+  background:rgba(255,255,255,0.045);
+  border:1px solid rgba(255,255,255,0.09);
+  text-align:left;
 }
 
-.plus{
-  border:2px solid #7c4dff;
+.plan-card.plus{
+  border-color:rgba(124,77,255,0.65);
 }
 
-.row{
-  display:flex;
-  justify-content:space-between;
-  margin:8px 0;
-  border-bottom:1px solid #2a3550;
-  padding-bottom:6px;
+.plan-card.pro{
+  border-color:rgba(251,191,36,0.55);
 }
 
-.yes{color:#22c55e}
-.no{color:#ef4444}
+.plan-card h3{
+  margin-top:0;
+  margin-bottom:10px;
+}
+
+.plan-card p{
+  margin-bottom:0;
+  opacity:0.75;
+  line-height:1.6;
+}
+
+@media(max-width:700px){
+  .plan-summary{
+    grid-template-columns:1fr;
+  }
+}
 
 /* FAQ */
 .faq{
@@ -405,6 +490,21 @@ footer{
   opacity:0.7;
   border-top:1px solid rgba(255,255,255,0.06);
 }
+footer a{
+  color:rgba(255,255,255,0.65);
+  text-decoration:none;
+  transition:color 0.2s ease;
+}
+
+footer a:hover{
+  color:#ffffff;
+  text-decoration:none;
+}
+
+footer p{
+  margin:8px 0;
+}
+
 </style>
 </head>
 
@@ -477,15 +577,7 @@ footer{
     </div>
 
     <div class="feature-media">
-
-      <!-- TODO: INSERT DASHBOARD IMAGE -->
-      <!-- Example: -->
       <img src="screens/1.png" alt="Dashboard">
-
-      <!-- TODO: INSERT DASHBOARD VIDEO -->
-      <!-- Example: -->
-      <!-- <video autoplay muted loop playsinline></video> -->
-
     </div>
 
   </div>
@@ -636,64 +728,211 @@ footer{
 
 </section>
 
-<section class="comparison">
-  <h2>Free vs PLUS</h2>
+<section class="comparison" id="plans">
 
-  <div class="table">
+  <div class="comparison-heading">
+    <h2>Compare plans</h2>
+    <p>
+      Start with the essentials for free, unlock more productivity
+      tools with PLUS, or get the complete ToDo List experience with PRO.
+    </p>
+  </div>
 
-    <div class="col">
-      <h3>Free</h3>
-      <div class="row"><span>Tasks</span><span class="yes">✔</span></div>
-      <div class="row"><span>Lists</span><span class="yes">✔</span></div>
-      <div class="row"><span>Reminders</span><span class="yes">✔</span></div>
-      <div class="row"><span>Assistant</span><span class="yes">✔</span></div>
-      <div class="row"><span>Widget</span><span class="yes">✔</span></div>
-      <div class="row"><span>Google Drive sync</span><span class="no">✖</span></div>
-       <div class="row"><span>Focus mode</span><span class="no">✖</span></div>
-      <div class="row"><span>Latest features</span><span class="no">✖</span></div>
-    </div>
+  <div class="comparison-wrap">
 
-    <div class="col plus">
-      <h3>PLUS ⭐</h3>
-      <div class="row"><span>Tasks</span><span class="yes">✔</span></div>
-      <div class="row"><span>Lists</span><span class="yes">✔</span></div>
-      <div class="row"><span>Reminders</span><span class="yes">✔</span></div>
-      <div class="row"><span>Assistant</span><span class="yes">✔</span></div>
-      <div class="row"><span>Widget</span><span class="yes">✔</span></div>
-      <div class="row"><span>Google Drive sync</span><span class="yes">✔</span></div>
-       <div class="row"><span>Focus mode</span><span class="yes">✔</span></div>
-      <div class="row"><span>Latest features</span><span class="yes">✔</span></div>
-    </div>
+    <table class="comparison-table">
+
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th>FREE</th>
+          <th>PLUS</th>
+          <th>PRO</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr>
+          <td>Add tasks</td>
+          <td class="yes">✔</td>
+          <td class="yes">✔</td>
+          <td class="yes">✔</td>
+        </tr>
+
+        <tr>
+          <td>Add lists</td>
+          <td class="yes">✔</td>
+          <td class="yes">✔</td>
+          <td class="yes">✔</td>
+        </tr>
+
+        <tr>
+          <td>Task reminders</td>
+          <td class="yes">✔</td>
+          <td class="yes">✔</td>
+          <td class="yes">✔</td>
+        </tr>
+
+        <tr>
+          <td>Ads</td>
+          <td>Included</td>
+          <td class="yes">No ads</td>
+          <td class="yes">No ads</td>
+        </tr>
+
+        <tr>
+          <td>Daily summary</td>
+          <td class="no">✖</td>
+          <td class="yes">✔</td>
+          <td class="yes">✔</td>
+        </tr>
+
+        <tr>
+          <td>Cloud Sync</td>
+          <td class="no">✖</td>
+          <td class="yes">✔</td>
+          <td class="yes">✔</td>
+        </tr>
+
+        <tr>
+          <td>Focus</td>
+          <td class="no">✖</td>
+          <td class="no">✖</td>
+          <td class="yes">✔</td>
+        </tr>
+
+        <tr>
+          <td>Home Screen Widget</td>
+          <td class="no">✖</td>
+          <td class="no">✖</td>
+          <td class="yes">✔</td>
+        </tr>
+
+      </tbody>
+
+    </table>
 
   </div>
+
+  <div class="plan-summary">
+
+  <article class="plan-card">
+    <h3>ToDo List FREE</h3>
+    <p>
+      Everything you need to organize everyday tasks,
+      create lists and set reminders.
+    </p>
+  </article>
+
+  <article class="plan-card plus">
+    <h3>ToDo List PLUS</h3>
+    <p>
+      Stay productive with Daily Summary, Cloud Sync
+      and an ad-free experience.
+    </p>
+  </article>
+
+  <article class="plan-card pro">
+    <h3>ToDo List PRO</h3>
+    <p>
+      The complete experience with everything in PLUS,
+      Focus mode and the Home Screen Widget.
+    </p>
+  </article>
+
+</div>
+
 </section>
 
 <section class="faq">
   <h2>FAQ</h2>
 
   <details>
-    <summary>How to unlock PLUS?</summary>
-    <p>Leave a review and request a promo code in the app.</p>
+    <summary>What is the difference between FREE, PLUS and PRO?</summary>
+    <p>
+      FREE includes the essential task management features.
+      PLUS adds Daily Summary, Cloud Sync and removes ads.
+      PRO includes everything in PLUS, plus Focus mode and the Home Screen Widget.
+    </p>
   </details>
 
   <details>
-    <summary> Google login benefits?</summary>
-    <p>Subscription is saved and restored on new devices.</p>
+    <summary>How do I upgrade to PLUS or PRO?</summary>
+    <p>
+      Open the subscription screen in the app and choose the plan
+      that works best for you. Subscriptions are handled securely through Google Play.
+    </p>
   </details>
 
   <details>
-    <summary>What does Google Drive sync do?</summary>
-    <p>Your tasks is securely saved and restored across devices.</p>
+    <summary>What is Daily Summary?</summary>
+    <p>
+      Daily Summary helps you stay on track with optional morning and evening
+      notifications about your tasks and daily progress. It is available with PLUS and PRO.
+    </p>
   </details>
 
   <details>
-    <summary>Having issues with subscription?</summary>
-    <p>Clear app data in system settings and try again.</p>
+    <summary>What does Cloud Sync do?</summary>
+    <p>
+      Cloud Sync lets you save your task data using Google Drive,
+      helping you keep your data backed up and restore it when needed.
+      It is available with PLUS and PRO.
+    </p>
+  </details>
+
+  <details>
+    <summary>What is Focus mode?</summary>
+    <p>
+      Focus mode helps you concentrate on what matters most with guided
+      productivity modes designed for different situations and energy levels.
+      It is available with PRO.
+    </p>
+  </details>
+
+  <details>
+    <summary>What is the Home Screen Widget?</summary>
+    <p>
+      The Home Screen Widget gives you quick access to adding a new task
+      directly from your Android home screen. It is available with PRO.
+    </p>
+  </details>
+
+  <details>
+    <summary>Are PLUS and PRO ad-free?</summary>
+    <p>
+      Yes. Both PLUS and PRO remove ads from the app.
+    </p>
+  </details>
+
+  <details>
+    <summary>Can I manage or cancel my subscription?</summary>
+    <p>
+      Yes. Your subscription is managed through Google Play,
+      where you can view, change or cancel it at any time.
+    </p>
   </details>
 
 </section>
 
 <footer>
+  <p>
+    <a
+      href="https://play.google.com/store/apps/details?id=com.micmr0.todolist"
+      target="_blank"
+      rel="noopener noreferrer">
+      Google Play
+    </a>
+    ·
+    <a
+      href="https://micm93.wixsite.com/todolist"
+      target="_blank"
+      rel="noopener noreferrer">
+      Privacy Policy
+    </a>
+  </p>
+
   <p>© 2026 ToDo List • micmr0</p>
 </footer>
 
