@@ -75,13 +75,13 @@ body{
   width: 380px;
   max-width: 90vw; /* responsywne na małych ekranach */
   border-radius: 34px;
-  box-shadow: 0 30px 90px rgba(0,0,0,0.55);
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  filter: drop-shadow(0 30px 45px rgba(0,0,0,0.55));
+  transition: transform 0.35s ease, filter 0.35s ease;
 }
 
 /* Efekt 3D + glow */
 .promo-row img:hover {
-  box-shadow: 0 45px 120px rgba(59,130,246,0.55);
+  filter: drop-shadow(0 45px 60px rgba(59,130,246,0.55));
 }
 
 /* Idle floating animation */
@@ -387,6 +387,13 @@ details p{
   width:100%;
   max-width:380px;
   border-radius:32px;
+}
+
+.feature-media img{
+  filter:drop-shadow(0 30px 45px rgba(0,0,0,0.45));
+}
+
+.feature-media video{
   box-shadow:0 30px 90px rgba(0,0,0,0.45);
 }
 
@@ -486,11 +493,11 @@ footer{
     <p>Simple productivity. Focus. Motivation.</p>
 
     <div class="promo-row">
-      <img src="screens/01-Meet-Milo.png" alt="Meet Milo">
-      <img src="screens/02-Five-Minutes.png" alt="Got five minutes?">
-      <img src="screens/03-Subtasks.png" alt="Break tasks into smaller steps">
-      <img src="screens/05-Recurring-Tasks.png" alt="Choose your repeat days">
-      <img src="screens/07-Focus.png" alt="Focus on one thing at a time">
+      <img src="screens/phones/01-Meet-Milo.png" alt="Meet Milo">
+      <img src="screens/phones/02-Five-Minutes.png" alt="Got five minutes?">
+      <img src="screens/phones/03-Subtasks.png" alt="Break tasks into smaller steps">
+      <img src="screens/phones/05-Recurring-Tasks.png" alt="Choose your repeat days">
+      <img src="screens/phones/07-Focus.png" alt="Focus on one thing at a time">
     </div>
 
     <a class="store-btn"
@@ -543,7 +550,7 @@ footer{
 
     <div class="feature-media">
       <!-- Placeholder image until "The Best Feeling" Short is published -->
-      <img src="screens/08-All-Done.png" alt="Dashboard and Daily Progress">
+      <img src="screens/phones/08-All-Done.png" alt="Dashboard and Daily Progress">
     </div>
 
   </div>
@@ -554,7 +561,7 @@ footer{
 
     <div class="feature-media">
       <!-- Placeholder image until "Plan My Day" Short is published -->
-      <img src="screens/04-Plan-My-Day.png" alt="Task Management and Plan My Day">
+      <img src="screens/phones/04-Plan-My-Day.png" alt="Task Management and Plan My Day">
     </div>
 
     <div class="feature-text">
@@ -608,7 +615,7 @@ footer{
     </div>
 
     <div class="feature-media">
-      <img src="screens/3.png" alt="Custom Lists">
+      <img src="screens/phones/09-Custom-Lists.png" alt="Custom Lists">
     </div>
 
   </div>
@@ -619,7 +626,7 @@ footer{
 
     <div class="feature-media">
       <!-- Placeholder image until "I Only Have 5 Minutes" Short is published -->
-      <img src="screens/02-Five-Minutes.png" alt="Milo Daily Assistant">
+      <img src="screens/phones/02-Five-Minutes.png" alt="Milo Daily Assistant">
     </div>
 
     <div class="feature-text">
@@ -675,7 +682,7 @@ footer{
     </div>
 
     <div class="feature-media">
-      <img src="screens/07-Focus.png" alt="Focus with Milo">
+      <img src="screens/phones/07-Focus.png" alt="Focus with Milo">
     </div>
 
   </div>
