@@ -6,7 +6,7 @@
 
 <title>ToDo List App – Productivity & Daily Motivation</title>
 
-<meta name="description" content="ToDo List is a simple and powerful productivity app for Android. Manage tasks, reminders, notes and stay motivated every day.">
+<meta name="description" content="ToDo List is a simple and powerful productivity app for Android. Manage tasks, reminders, notes and stay motivated every day with Milo.">
 <meta name="keywords" content="todo list app, android task manager, productivity app, reminder app, notes app, daily planner">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#0b1220">
@@ -16,7 +16,7 @@
 <meta property="og:title" content="ToDo List App – Productivity & Motivation">
 <meta property="og:description" content="Organize tasks, set reminders and stay productive with ToDo List app for Android.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="screens/1.png">
+<meta property="og:image" content="screens/01-Meet-Milo.png">
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
@@ -223,39 +223,104 @@ body{
 
 /* COMPARISON */
 .comparison{
-  padding:60px 20px;
+  max-width:1000px;
+  margin:80px auto;
+  padding:0 20px;
   text-align:center;
 }
 
-.table{
-  display:flex;
-  justify-content:center;
-  gap:16px;
-  flex-wrap:wrap;
+.comparison h2{
+  font-size:2.2rem;
+  margin-bottom:12px;
 }
 
-.col{
-  background:#141c2e;
-  padding:22px;
+.comparison-lead{
+  max-width:620px;
+  margin:0 auto 36px;
+  opacity:0.75;
+  line-height:1.6;
+}
+
+.plan-matrix{
+  background:#111726;
+  border:1px solid rgba(255,255,255,0.08);
   border-radius:20px;
-  width:280px;
-  border:1px solid rgba(255,255,255,0.06);
+  overflow-x:auto;
+  text-align:left;
 }
 
-.plus{
-  border:2px solid #7c4dff;
+.matrix-row{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr 1fr;
+  align-items:center;
+  padding:16px 24px;
+  border-bottom:1px solid rgba(255,255,255,0.06);
+  gap:12px;
+  min-width:520px;
 }
 
-.row{
-  display:flex;
-  justify-content:space-between;
-  margin:8px 0;
-  border-bottom:1px solid #2a3550;
-  padding-bottom:6px;
+.matrix-row:last-child{
+  border-bottom:none;
 }
 
-.yes{color:#22c55e}
-.no{color:#ef4444}
+.matrix-header{
+  font-weight:700;
+  font-size:0.95rem;
+  background:rgba(255,255,255,0.02);
+}
+
+.matrix-row > div:not(:first-child){
+  text-align:center;
+}
+
+.col-free{ color:#ffffff; }
+.col-plus{ color:#818cf8; }
+.col-pro{ color:#facc15; }
+
+.yes{ color:#22c55e; font-weight:700; }
+.no{ color:#ef4444; font-weight:700; }
+.neutral{ color:rgba(255,255,255,0.85); }
+
+.plan-cards{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:18px;
+  margin-top:24px;
+  text-align:left;
+}
+
+.plan-card{
+  background:#111726;
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:18px;
+  padding:22px 24px;
+}
+
+.plan-card h3{
+  margin:0 0 10px;
+  font-size:1.1rem;
+}
+
+.plan-card p{
+  margin:0;
+  font-size:0.95rem;
+  line-height:1.6;
+  opacity:0.78;
+}
+
+.plan-card.plus-card{
+  border-color:rgba(129,140,248,0.55);
+}
+
+.plan-card.pro-card{
+  border-color:rgba(250,204,21,0.55);
+}
+
+@media(max-width:800px){
+  .plan-cards{
+    grid-template-columns:1fr;
+  }
+}
 
 /* FAQ */
 .faq{
@@ -320,7 +385,7 @@ details p{
 .feature-media img,
 .feature-media video{
   width:100%;
-  max-width:300px;
+  max-width:380px;
   border-radius:32px;
   box-shadow:0 30px 90px rgba(0,0,0,0.45);
 }
@@ -367,7 +432,7 @@ details p{
 
 .feature-video-short{
   width:100%;
-  max-width:360px;
+  max-width:380px;
   aspect-ratio:9/16;
   border-radius:32px;
   overflow:hidden;
@@ -420,12 +485,12 @@ footer{
     <h1>ToDo List</h1>
     <p>Simple productivity. Focus. Motivation.</p>
 
-        <div class="promo-row">
-      <img src="screens/promo/1.png" alt="Promo 1">
-      <img src="screens/promo/2.png" alt="Promo 2">
-      <img src="screens/promo/3.png" alt="Promo 3">
-      <img src="screens/promo/4.png" alt="Promo 4">
-      <img src="screens/promo/5.png" alt="Promo 5">
+    <div class="promo-row">
+      <img src="screens/01-Meet-Milo.png" alt="Meet Milo">
+      <img src="screens/02-Five-Minutes.png" alt="Got five minutes?">
+      <img src="screens/03-Subtasks.png" alt="Break tasks into smaller steps">
+      <img src="screens/05-Recurring-Tasks.png" alt="Choose your repeat days">
+      <img src="screens/07-Focus.png" alt="Focus on one thing at a time">
     </div>
 
     <a class="store-btn"
@@ -442,7 +507,7 @@ footer{
   <h2>See it in action</h2>
   <div class="video">
     <iframe
-      src="https://www.youtube-nocookie.com/embed/YRTcSJTbAQs?rel=0"
+      src="https://www.youtube-nocookie.com/embed/EkeKQSY0IEo?rel=0"
       title="ToDo List demo video"
       loading="lazy">
     </iframe>
@@ -477,15 +542,8 @@ footer{
     </div>
 
     <div class="feature-media">
-
-      <!-- TODO: INSERT DASHBOARD IMAGE -->
-      <!-- Example: -->
-      <img src="screens/1.png" alt="Dashboard">
-
-      <!-- TODO: INSERT DASHBOARD VIDEO -->
-      <!-- Example: -->
-      <!-- <video autoplay muted loop playsinline></video> -->
-
+      <!-- Placeholder image until "The Best Feeling" Short is published -->
+      <img src="screens/08-All-Done.png" alt="Dashboard and Daily Progress">
     </div>
 
   </div>
@@ -495,13 +553,8 @@ footer{
   <div class="feature-row">
 
     <div class="feature-media">
-      <div class="feature-video-short">
-        <iframe
-          src="https://www.youtube-nocookie.com/embed/XBkUJOWa2yc?rel=0"
-          title="ToDo List - Adding tasks"
-          loading="lazy">
-        </iframe>
-      </div>
+      <!-- Placeholder image until "Plan My Day" Short is published -->
+      <img src="screens/04-Plan-My-Day.png" alt="Task Management and Plan My Day">
     </div>
 
     <div class="feature-text">
@@ -564,14 +617,9 @@ footer{
   <!-- SECTION 4 -->
   <div class="feature-row">
 
-        <div class="feature-media">
-      <div class="feature-video-short">
-        <iframe
-          src="https://www.youtube-nocookie.com/embed/rttkGSeCq58?rel=0"
-          title="ToDo List - Adding tasks"
-          loading="lazy">
-        </iframe>
-      </div>
+    <div class="feature-media">
+      <!-- Placeholder image until "I Only Have 5 Minutes" Short is published -->
+      <img src="screens/02-Five-Minutes.png" alt="Milo Daily Assistant">
     </div>
 
     <div class="feature-text">
@@ -627,9 +675,7 @@ footer{
     </div>
 
     <div class="feature-media">
-
-      <img src="screens/5.png" alt="Focus Modes">
-
+      <img src="screens/07-Focus.png" alt="Focus with Milo">
     </div>
 
   </div>
@@ -637,58 +683,144 @@ footer{
 </section>
 
 <section class="comparison">
-  <h2>Free vs PLUS</h2>
+  <h2>Compare plans</h2>
+  <p class="comparison-lead">
+    Start with the essentials for free, unlock more productivity tools with PLUS, or get the complete ToDo List experience with PRO.
+  </p>
 
-  <div class="table">
-
-    <div class="col">
-      <h3>Free</h3>
-      <div class="row"><span>Tasks</span><span class="yes">✔</span></div>
-      <div class="row"><span>Lists</span><span class="yes">✔</span></div>
-      <div class="row"><span>Reminders</span><span class="yes">✔</span></div>
-      <div class="row"><span>Assistant</span><span class="yes">✔</span></div>
-      <div class="row"><span>Widget</span><span class="yes">✔</span></div>
-      <div class="row"><span>Google Drive sync</span><span class="no">✖</span></div>
-       <div class="row"><span>Focus mode</span><span class="no">✖</span></div>
-      <div class="row"><span>Latest features</span><span class="no">✖</span></div>
+  <div class="plan-matrix">
+    <div class="matrix-row matrix-header">
+      <div>Features</div>
+      <div class="col-free">FREE</div>
+      <div class="col-plus">PLUS</div>
+      <div class="col-pro">PRO</div>
     </div>
 
-    <div class="col plus">
-      <h3>PLUS ⭐</h3>
-      <div class="row"><span>Tasks</span><span class="yes">✔</span></div>
-      <div class="row"><span>Lists</span><span class="yes">✔</span></div>
-      <div class="row"><span>Reminders</span><span class="yes">✔</span></div>
-      <div class="row"><span>Assistant</span><span class="yes">✔</span></div>
-      <div class="row"><span>Widget</span><span class="yes">✔</span></div>
-      <div class="row"><span>Google Drive sync</span><span class="yes">✔</span></div>
-       <div class="row"><span>Focus mode</span><span class="yes">✔</span></div>
-      <div class="row"><span>Latest features</span><span class="yes">✔</span></div>
+    <div class="matrix-row">
+      <div>Add tasks</div>
+      <div class="yes">✔</div>
+      <div class="yes">✔</div>
+      <div class="yes">✔</div>
     </div>
 
+    <div class="matrix-row">
+      <div>Add lists</div>
+      <div class="yes">✔</div>
+      <div class="yes">✔</div>
+      <div class="yes">✔</div>
+    </div>
+
+    <div class="matrix-row">
+      <div>Task reminders</div>
+      <div class="yes">✔</div>
+      <div class="yes">✔</div>
+      <div class="yes">✔</div>
+    </div>
+
+    <div class="matrix-row">
+      <div>Recurring tasks</div>
+      <div class="yes">✔</div>
+      <div class="yes">✔</div>
+      <div class="yes">✔</div>
+    </div>
+
+    <div class="matrix-row">
+      <div>Milo: What should I do now?</div>
+      <div class="yes">✔</div>
+      <div class="yes">✔</div>
+      <div class="yes">✔</div>
+    </div>
+
+    <div class="matrix-row">
+      <div>Milo: Help me get started</div>
+      <div class="yes">✔</div>
+      <div class="yes">✔</div>
+      <div class="yes">✔</div>
+    </div>
+
+    <div class="matrix-row">
+      <div>Milo: Plan my day</div>
+      <div class="no">✖</div>
+      <div class="yes">✔</div>
+      <div class="yes">✔</div>
+    </div>
+
+    <div class="matrix-row">
+      <div>No ads</div>
+      <div class="no">✖</div>
+      <div class="yes">✔</div>
+      <div class="yes">✔</div>
+    </div>
+
+    <div class="matrix-row">
+      <div>Cloud backup</div>
+      <div class="no">✖</div>
+      <div class="yes">✔</div>
+      <div class="yes">✔</div>
+    </div>
+
+    <div class="matrix-row">
+      <div>Daily summary</div>
+      <div class="no">✖</div>
+      <div class="yes">✔</div>
+      <div class="yes">✔</div>
+    </div>
+
+    <div class="matrix-row">
+      <div>Milo: Focus</div>
+      <div class="no">✖</div>
+      <div class="no">✖</div>
+      <div class="yes">✔</div>
+    </div>
+
+    <div class="matrix-row">
+      <div>Widget</div>
+      <div class="no">✖</div>
+      <div class="no">✖</div>
+      <div class="yes">✔</div>
+    </div>
+  </div>
+
+  <div class="plan-cards">
+    <div class="plan-card">
+      <h3>ToDo List FREE</h3>
+      <p>Everything you need to organize everyday tasks, create lists, set reminders and get started with Milo.</p>
+    </div>
+
+    <div class="plan-card plus-card">
+      <h3>ToDo List PLUS</h3>
+      <p>Stay productive with Milo's Plan My Day, Daily Summary, Cloud backup and an ad-free experience.</p>
+    </div>
+
+    <div class="plan-card pro-card">
+      <h3>ToDo List PRO</h3>
+      <p>The complete experience with everything in PLUS, Milo: Focus and the Widget.</p>
+    </div>
   </div>
 </section>
+
 
 <section class="faq">
   <h2>FAQ</h2>
 
   <details>
-    <summary>How to unlock PLUS?</summary>
-    <p>Leave a review and request a promo code in the app.</p>
+    <summary>What is the difference between PLUS and PRO?</summary>
+    <p>PLUS unlocks an ad-free experience, Milo's Plan My Day, daily summaries, and Google Drive sync. PRO includes everything in PLUS, plus Focus with Milo and the Quick Add home screen widget.</p>
   </details>
 
   <details>
-    <summary> Google login benefits?</summary>
-    <p>Subscription is saved and restored on new devices.</p>
+    <summary>Google login benefits?</summary>
+    <p>Signing in with Google lets you back up and restore your tasks via Google Drive and keeps your subscription synced across devices.</p>
   </details>
 
   <details>
     <summary>What does Google Drive sync do?</summary>
-    <p>Your tasks is securely saved and restored across devices.</p>
+    <p>Your tasks, subtasks, and custom lists are securely saved to your Google Drive so you can restore them anytime on a new device.</p>
   </details>
 
   <details>
-    <summary>Having issues with subscription?</summary>
-    <p>Clear app data in system settings and try again.</p>
+    <summary>Having issues restoring a subscription?</summary>
+    <p>Make sure you are signed into the same Google Play account used for the purchase, then open the subscription screen in the app to refresh your status—without clearing app data so your local tasks stay safe.</p>
   </details>
 
 </section>
